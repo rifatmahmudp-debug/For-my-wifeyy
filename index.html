@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine for Diya 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffd1dc,#ffb6c1);
+    font-family:'Segoe UI',sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* PAGE SYSTEM */
+.page{
+    display:none;
+    width:100%;
+    justify-content:center;
+    align-items:center;
+}
+.page.active{display:flex;}
+
+/* FRONT PAGE */
+.front-card{
+    background:#fff;
+    width:90%;
+    max-width:400px;
+    border-radius:30px;
+    padding:30px 20px 35px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.front-title{
+    font-size:28px;
+    color:#ff5c8a;
+    font-family:'Comic Sans MS', cursive;
+    margin-bottom:10px;
+}
+
+.front-sub{
+    font-size:16px;
+    color:#333;
+    margin-bottom:15px;
+}
+.front-sub span{
+    display:block;
+    font-size:22px;
+}
+
+.front-img{
+    width:100%;
+    border-radius:20px;
+    margin:15px 0;
+}
+
+.btn-row{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-top:10px;
+}
+
+.btn-yes{
+    background:#ff5c8a;
+    color:#fff;
+    padding:12px 30px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+}
+.btn-no{
+    background:#e5e5e5;
+    color:#000;
+    padding:12px 30px;
+    border:none;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* COMMON CARD */
+.card{
+    background:#fff;
+    width:90%;
+    max-width:380px;
+    border-radius:25px;
+    padding:25px 20px 30px;
+    text-align:center;
+    box-shadow:0 20px 45px rgba(0,0,0,0.18);
+}
+
+h1{
+    color:#ff4d79;
+    font-family:'Comic Sans MS',cursive;
+}
+
+/* PASSWORD */
+input{
+    width:80%;
+    padding:10px;
+    border-radius:20px;
+    border:1px solid #ccc;
+    text-align:center;
+    font-size:15px;
+}
+
+.hint{
+    display:none;
+    color:#ff4d79;
+    margin-top:10px;
+}
+
+/* SHAYARI PAGE */
+.secret-card{
+    background:#fff0f5;
+    padding:30px 24px;
+    border-radius:25px;
+    width:90%;
+    max-width:420px;
+    box-shadow:0 20px 45px rgba(0,0,0,.2);
+    font-family:'Comic Sans MS', cursive;
+    color:#ff2f63;
+}
+
+.shayari{
+    font-size:17px;
+    line-height:1.9;
+    text-align:left;
+}
+
+.shayari p{
+    margin-bottom:18px;
+}
+
+/* BUTTONS */
+.btn{
+    border:none;
+    padding:10px 22px;
+    font-size:15px;
+    border-radius:25px;
+    cursor:pointer;
+    margin:6px;
+}
+.pink{background:#ff4d79;color:#fff;}
+.gray{background:#e0e0e0;}
+</style>
+</head>
+
+<body>
+
+<!-- FRONT PAGE -->
+<div class="page active" id="front">
+<div class="front-card">
+
+<div class="front-title">
+Will you be my Valentine,<br>
+Diya? 💖✨
+</div>
+
+<div class="front-sub">
+Please think carefully… my heart is fragile
+<span>🥺</span>
+</div>
+
+<img class="front-img"
+src="https://media.tenor.com/2roX3uxz_68AAAAC/cute-kitten.gif">
+
+<div class="btn-row">
+<button class="btn-yes" onclick="goPassword()">Yes 💕</button>
+<button class="btn-no">No 😢</button>
+</div>
+
+</div>
+</div>
+
+<!-- PASSWORD PAGE -->
+<div class="page" id="password">
+<div class="card">
+<h1>🔐 Secret Page</h1>
+<p>Only Diya can open this 💖</p>
+
+<input type="password" id="pass" placeholder="Enter password"><br><br>
+<button class="btn pink" onclick="checkPass()">Unlock 💕</button>
+<button class="btn gray" onclick="goFront()">Back</button>
+
+<div class="hint" id="hint">Hint: It’s your name 💗</div>
+</div>
+</div>
+
+<!-- SHAYARI PAGE -->
+<div class="page" id="secret">
+<div class="secret-card">
+
+<h1 style="text-align:center;">For You, Diya 🌸</h1>
+
+<div class="shayari">
+
+<p>
+🌹 Gulab bhi sharma jata hoga,  
+tumhari aahat sunke…
+</p>
+
+<p>
+🌙 Tum chand ko bhi maat de do,  
+apni adaon se…
+</p>
+
+<p>
+✨ Tum kudrat ki vo shayari ho,  
+jiske deewane  
+har gali, har mohalla mein  
+bhatakte rehte hain…
+</p>
+
+<p>
+💞 Par tumhara deedar naseeb ho,  
+aisi taqdeer likhwai hai  
+to sirf humne!
+</p>
+
+</div>
+
+<div style="text-align:center;">
+<button class="btn pink" onclick="goFront()">Back 💖</button>
+</div>
+
+</div>
+</div>
+
+<script>
+const PASSWORD="diya";
+
+function goPassword(){
+    front.classList.remove("active");
+    password.classList.add("active");
+}
+
+function goFront(){
+    password.classList.remove("active");
+    secret.classList.remove("active");
+    front.classList.add("active");
+}
+
+function checkPass(){
+    if(pass.value===PASSWORD){
+        password.classList.remove("active");
+        secret.classList.add("active");
+    }else{
+        document.getElementById("hint").style.display="block";
+    }
+}
+</script>
+
+</body>
+</html>
